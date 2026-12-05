@@ -82,7 +82,9 @@
     <% back_class = "text-locus-rose hover:text-locus-navy dark:text-locus-blush dark:hover:text-locus-cream hover:underline" %>
     <% if content_for?(:back_to) %>
       <%= yield(:back_to) %>
-    <% elsif @collection.nil? || (@collection.new_record? && @collection.parent.blank?) %>
+    <% elsif @collection.nil? %>
+      <%# The collections index is the top level; nothing to go back to. %>
+    <% elsif @collection.new_record? && @collection.parent.blank? %>
       <%= link_to "« Back to Collections", collections_path, class: back_class %>
     <% elsif @collection.new_record? %>
       <%= link_to "« Back to #{@collection.parent.short_title}", @collection.parent, class: back_class %>

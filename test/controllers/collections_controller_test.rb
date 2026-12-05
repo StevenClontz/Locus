@@ -8,6 +8,9 @@ class CollectionsControllerTest < ActionDispatch::IntegrationTest
   test "index lists root collections" do
     get collections_url
     assert_response :success
+    assert_select "h1", text: /Collections/
+    assert_select "a[href=?]", new_collection_path, text: /New Collection/
+    assert_select "a", text: /Back to/, count: 0
     assert_select "h3", text: /Research Papers/
     assert_select "h3", text: /Mathematics/, count: 0
   end
