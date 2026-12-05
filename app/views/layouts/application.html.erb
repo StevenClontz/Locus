@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Locus" %></title>
+    <title><%= content_for?(:title) ? "#{content_for(:title)} | Locus" : "Locus" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Locus">
@@ -20,21 +20,42 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "marksmith" %>
     <%= javascript_importmap_tags %>
+    <script nonce="<%= content_security_policy_nonce %>">
+      MathJax = {
+        startup: { elements: [".mathjax"] },
+        tex: {
+          inlineMath: [["$", "$"], ["\\(", "\\)"]],
+          displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        },
+      };
+    </script>
+    <script nonce="<%= content_security_policy_nonce %>" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   </head>
 
   <body class="min-h-screen bg-white text-locus-navy dark:bg-locus-navy dark:text-locus-cream">
     <header class="border-b border-locus-blush/60 dark:border-locus-rose/40">
-      <nav class="container mx-auto flex items-center gap-3 px-5 py-3">
+      <nav class="container mx-auto flex items-center gap-6 px-5 py-3">
         <%= link_to root_path, class: "flex items-center gap-2 text-xl font-semibold" do %>
           <%= render "shared/logo", class: "size-10" %>
           <span>Locus</span>
         <% end %>
+        <%= link_to collections_path, class: "flex items-center gap-2 text-sm font-medium hover:text-locus-rose dark:hover:text-locus-blush" do %>
+          <span class="size-5"><%= icon :collection %></span>
+          <span>Collections</span>
+        <% end %>
       </nav>
     </header>
 
-    <main class="container mx-auto px-5 py-12">
-      <%= yield %>
-    </main>
+    <%= render "application/flash" %>
+
+    <% if content_for?(:content) %>
+      <%= yield :content %>
+    <% else %>
+      <main class="container mx-auto px-5 py-12">
+        <%= yield %>
+      </main>
+    <% end %>
   </body>
 </html>

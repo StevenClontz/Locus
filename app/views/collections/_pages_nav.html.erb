@@ -1,0 +1,27 @@
+<%# Navbar of a collection's pages: public pages as links, plus dropdowns of the
+    unlisted and private pages the visitor is allowed to read. %>
+<% public_pages = collection.public_pages.select { |p| can?(:read, p) } %>
+<% page_link = ->(p) { { icon: :page, text: p.title, path: page_path(p) } } %>
+<% unlisted_links = collection.unlisted_pages.select { |p| can?(:read, p) }.map(&page_link) %>
+<% private_links = collection.private_pages.select { |p| can?(:read, p) }.map(&page_link) %>
+<% if public_pages.any? || unlisted_links.any? || private_links.any? %>
+  <nav aria-label="Pages" class="sm:w-[80%] w-[90%] mx-auto mb-4 flex items-center gap-1 border-y border-gray-200 py-1 text-sm dark:border-locus-rose/40">
+    <%# Only the public links scroll, so the dropdowns below aren't clipped. %>
+    <ul class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+      <% public_pages.each do |p| %>
+        <% current = current_page?(page_path(p)) %>
+        <li class="shrink-0">
+          <%= link_to p.title, page_path(p),
+                aria: { current: current ? "page" : nil },
+                class: "block rounded-md px-3 py-2 #{current ? "bg-locus-blush/50 font-semibold dark:bg-locus-rose/40" : "hover:bg-gray-100 dark:hover:bg-white/10"}" %>
+        </li>
+      <% end %>
+    </ul>
+    <% if unlisted_links.any? || private_links.any? %>
+      <div class="flex shrink-0 items-center">
+        <%= menu_toggle("Unlisted", :eye_slash, false, *unlisted_links) %>
+        <%= menu_toggle("Private", :lock, false, *private_links) %>
+      </div>
+    <% end %>
+  </nav>
+<% end %>

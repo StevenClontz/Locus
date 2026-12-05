@@ -1,0 +1,93 @@
+<%= form.hidden_field :parent_id %>
+
+<div class="mb-3">
+  <%= form.label :title, class: CssClass::LABEL %>
+  <%= form.text_field :title, class: CssClass::TEXT_FIELD %>
+  <%= render "errors", object: collection, attribute: :title %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :short_title, class: CssClass::LABEL do %>
+    Short title
+    <span class="<%= CssClass::SUBLABEL %>">for use in navigation</span>
+  <% end %>
+  <%= form.text_field :short_title, class: CssClass::TEXT_FIELD_INLINE %>
+  <%= render "errors", object: collection, attribute: :short_title %>
+</div>
+
+<% if collection.persisted? && collection.parent.present? && can?(:manage, collection.parent) %>
+  <div class="mb-3">
+    <%= form.label :parent_id, "Subcollection of", class: CssClass::LABEL %>
+    <%= form.select :parent_id,
+          Collection.sort_by_ancestry(Collection.all.to_a)
+            .reject { |c| collection.subtree.include?(c) }
+            .map { |c| [ c.short_title_path, c.id ] },
+          { selected: collection.parent_id },
+          { class: CssClass::SELECT_INLINE } %>
+    <%= render "errors", object: collection, attribute: :parent_id %>
+  </div>
+<% end %>
+
+<div class="mb-3">
+  <%= form.label :description, class: CssClass::LABEL do %>
+    Description
+    <span class="<%= CssClass::SUBLABEL %>">One line summarizing the purpose of this collection</span>
+  <% end %>
+  <%= form.text_field :description, class: CssClass::TEXT_FIELD %>
+  <%= render "errors", object: collection, attribute: :description %>
+</div>
+
+<div class="my-5">
+  <%= form.label :content, class: CssClass::LABEL do %>Content (supports Markdown)<% end %>
+  <%= form.marksmith :content, enable_file_uploads: false %>
+  <%= render "errors", object: collection, attribute: :content %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :order, class: CssClass::LABEL do %>
+    Order <span class="<%= CssClass::SUBLABEL %>">of appearance</span>
+  <% end %>
+  <%= form.number_field :order, class: CssClass::NUMBER_FIELD_INLINE %>
+  <%= render "errors", object: collection, attribute: :order %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :subcollection_name, class: CssClass::LABEL do %>
+    Alias for subcollections
+    <span class="<%= CssClass::SUBLABEL %>">of this collection</span>
+  <% end %>
+  <%= form.text_field :subcollection_name, class: CssClass::TEXT_FIELD_INLINE %>
+  <%= render "errors", object: collection, attribute: :subcollection_name %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :time_zone, class: CssClass::LABEL %>
+  <%= form.select :time_zone,
+        [ [ "Use default time zone (#{collection.parent_time_zone})", nil ] ] +
+          ActiveSupport::TimeZone.all.map { |tz| [ "#{tz.name} (UTC #{tz.formatted_offset})", tz.name ] },
+        {}, class: CssClass::SELECT_INLINE %>
+  <%= render "errors", object: collection, attribute: :time_zone %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :icon_url, class: CssClass::LABEL %>
+  <%= form.url_field :icon_url, class: CssClass::URL_FIELD %>
+  <%= render "errors", object: collection, attribute: :icon_url %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :banner_url, class: CssClass::LABEL %>
+  <%= form.url_field :banner_url, class: CssClass::URL_FIELD %>
+  <%= render "errors", object: collection, attribute: :banner_url %>
+</div>
+
+<div class="mb-3 flex items-center gap-2" data-controller="theme-color">
+  <%= form.label :set_theme_color, class: CssClass::LABEL %>
+  <%= form.checkbox :set_theme_color,
+        { checked: collection.theme_color.present?, class: CssClass::CHECK_BOX,
+          data: { theme_color_target: "toggle", action: "theme-color#update" } } %>
+  <span data-theme-color-target="picker" class="<%= "invisible" if collection.theme_color.blank? %>">
+    <%= form.color_field :theme_color, class: CssClass::COLOR_FIELD %>
+  </span>
+  <%= render "errors", object: collection, attribute: :theme_color %>
+</div>

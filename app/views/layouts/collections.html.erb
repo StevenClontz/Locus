@@ -1,0 +1,100 @@
+<% content_for :content do %>
+<% banner_url = @collection&.inherited(:banner_url) %>
+<% icon_url = @collection&.inherited(:icon_url) %>
+<section class="w-full">
+  <div class="flex flex-col">
+    <!-- Cover image -->
+    <% if banner_url.present? %>
+      <div class="bg-center bg-cover w-full xl:h-[20rem] lg:h-[18rem] md:h-[16rem] sm:h-[14rem] h-[11rem]"
+           style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url('<%= banner_url %>')">
+    <% else %>
+      <div class="w-full bg-linear-to-br from-locus-navy via-locus-rose to-locus-pink xl:h-[20rem] lg:h-[18rem] md:h-[16rem] sm:h-[14rem] h-[11rem]">
+    <% end %>
+        <div class="w-full h-full relative text-white drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.95)]">
+          <div class="absolute left-0 top-0 w-full overflow-x-auto">
+            <nav aria-label="Breadcrumb" class="px-4 py-3">
+              <%= yield(:breadcrumb) %>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+    <!-- Avatar and title -->
+    <div class="sm:w-[80%] w-[90%] mx-auto mb-4 flex">
+      <% avatar_class = "bg-white rounded-md drop-shadow-lg border-2 border-gray-300 dark:border-locus-rose/60 lg:w-[12rem] lg:h-[12rem] md:w-[10rem] md:h-[10rem] sm:w-[8rem] sm:h-[8rem] w-[7rem] h-[7rem] shrink-0 relative lg:bottom-[5rem] lg:mb-[-5rem] sm:bottom-[4rem] sm:mb-[-5rem] bottom-[3rem] mb-[-3rem]" %>
+      <% if icon_url.present? %>
+        <%= image_tag icon_url, alt: "", class: avatar_class %>
+      <% else %>
+        <%= image_tag "locus-bg-t-light.svg", alt: "", class: "#{avatar_class} p-2" %>
+      <% end %>
+
+      <div class="w-full text-left my-4 sm:mx-4 pl-4">
+        <% if @collection&.parent.present? %>
+          <div class="text-sm font-light text-gray-600 dark:text-locus-peach mb-1 flex gap-1">
+            <%= breadcrumbs(
+                  { text: @collection.root.title, link: @collection.root },
+                  *@collection.root.relative_crumbs(@collection, true)[0...-1]
+                ) %>
+          </div>
+        <% end %>
+        <h1 class="text-gray-800 dark:text-locus-cream lg:text-4xl md:text-3xl sm:text-3xl text-xl inline-flex flex-wrap items-center gap-2 mb-1">
+          <% if @collection.nil? || @collection.new_record? %>
+            <span><%= content_for(:title) %></span>
+          <% elsif current_page?(collection_path(@collection)) %>
+            <span><%= @collection.title %></span>
+          <% else %>
+            <%= link_to @collection.title, @collection, class: "hover:underline" %>
+          <% end %>
+          <% if @buttons.present? %>
+            <span class="hidden md:inline text-base">
+              <% @buttons.each do |button| %>
+                <%= menu_toggle(*button) %>
+              <% end %>
+            </span>
+          <% end %>
+        </h1>
+        <% if content_for?(:description) %>
+          <h2 class="w-full font-thin text-gray-600 dark:text-locus-peach text-lg hidden md:block">
+            <%= yield(:description) %>
+          </h2>
+        <% end %>
+      </div>
+    </div>
+    <h2 class="md:hidden sm:w-[80%] w-[90%] font-thin text-gray-600 dark:text-locus-peach text-lg mx-auto flex flex-wrap gap-2 mb-3">
+      <% if content_for?(:description) %>
+        <%= yield(:description) %>
+      <% end %>
+      <% if @buttons.present? %>
+        <% @buttons.each do |button| %>
+          <%= menu_toggle(*button) %>
+        <% end %>
+      <% end %>
+    </h2>
+
+    <% if @collection&.persisted? %>
+      <%= render "collections/pages_nav", collection: @collection %>
+    <% end %>
+  </div>
+</section>
+<main class="m-auto w-full md:w-3/4 px-3">
+  <%= yield %>
+  <div class="my-8">
+    <% back_class = "text-locus-rose hover:text-locus-navy dark:text-locus-blush dark:hover:text-locus-cream hover:underline" %>
+    <% if content_for?(:back_to) %>
+      <%= yield(:back_to) %>
+    <% elsif @collection.nil? || (@collection.new_record? && @collection.parent.blank?) %>
+      <%= link_to "« Back to Collections", collections_path, class: back_class %>
+    <% elsif @collection.new_record? %>
+      <%= link_to "« Back to #{@collection.parent.short_title}", @collection.parent, class: back_class %>
+    <% elsif !current_page?(collection_path(@collection)) %>
+      <%= link_to "« Back to #{@collection.short_title}", @collection, class: back_class %>
+    <% elsif @collection.parent.present? %>
+      <%= link_to "« Back to #{@collection.parent.short_title}", @collection.parent, class: back_class %>
+    <% else %>
+      <%= link_to "« Back to Collections", collections_path, class: back_class %>
+    <% end %>
+  </div>
+</main>
+<% end %>
+
+<%= render template: "layouts/application" %>

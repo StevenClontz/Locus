@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
 
 /* Brand palette, taken from the Locus logo. */
 @theme {
@@ -9,4 +11,13 @@
   --color-locus-gold: #f4c96b;
   --color-locus-cream: #fff6dc;
   --color-locus-peach: #f4cfbf;
+}
+
+/* CSS-only dropdown menus (see shared/_menu_toggle). */
+.navbarMenuToggle + .navbarMenu {
+  display: none;
+}
+
+.navbarMenuToggle:checked + .navbarMenu {
+  display: block;
 }

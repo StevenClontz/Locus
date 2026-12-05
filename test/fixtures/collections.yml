@@ -1,0 +1,24 @@
+research_papers:
+  title: "Research Papers"
+  short_title: "Papers"
+  description: "A collection of research papers."
+  content: "Welcome to the **Research Papers** collection."
+  ancestry: "/"
+  subcollection_name: "Area"
+  time_zone: "Central Time (US & Canada)"
+  banner_url: "https://example.com/banner.jpg"
+  order: 1
+
+mathematics:
+  title: "Mathematics"
+  short_title: "Math"
+  description: "Mathematical papers."
+  ancestry: "/<%= ActiveRecord::FixtureSet.identify(:research_papers, :uuid) %>/"
+  order: 1
+
+conference_materials:
+  title: "Conference Materials"
+  short_title: "Materials"
+  description: "A collection of materials from conferences."
+  ancestry: "/"
+  order: 2

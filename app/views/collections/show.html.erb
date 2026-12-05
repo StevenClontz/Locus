@@ -1,0 +1,49 @@
+<% content_for :title, @collection.title %>
+<% content_for :description, @collection.description %>
+<% @buttons = [] %>
+<% if can? :manage, @collection %>
+  <% @buttons << [
+       "Admin",
+       :key,
+       true,
+       { icon: :edit, path: edit_collection_path(@collection), text: "Edit" },
+       { icon: :collection_outline, path: new_subcollection_path(@collection), text: "New #{@collection.subcollection_name}" },
+       { icon: :page, path: new_collection_page_path(@collection), text: "New Page" },
+       {
+         path: collection_path(@collection),
+         text: "Delete #{@collection.collection_name.downcase}",
+         method: :delete,
+         confirm: "Are you sure you want to delete this #{@collection.collection_name.downcase} and everything in it?",
+         hidden: cannot?(:destroy, @collection),
+         styles: "text-red-800"
+       }
+     ] %>
+<% end %>
+<% if @collection.children.any? %>
+  <% @buttons << [
+       @collection.subcollection_name.pluralize,
+       :collection_outline,
+       true,
+       *@collection.children.map { |c| { text: c.short_title, path: collection_path(c) } }
+     ] %>
+<% end %>
+<% content_for :breadcrumb do %>
+  <%= render "breadcrumb", collection: @collection %>
+<% end %>
+
+<% if @collection.content.present? %>
+  <div class="mathjax prose dark:prose-invert !max-w-none sm:prose-lg mx-auto prose-a:text-locus-rose dark:prose-a:text-locus-blush hover:prose-a:underline prose-a:no-underline">
+    <%= sanitize @collection.to_html(:content) %>
+  </div>
+<% end %>
+
+<% if @collection.children.any? %>
+  <h2 class="text-xl font-medium md:text-2xl my-4">
+    <%= @collection.subcollection_name.pluralize %>:
+  </h2>
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+    <% @collection.children.each do |collection| %>
+      <%= render "card", collection: collection %>
+    <% end %>
+  </div>
+<% end %>

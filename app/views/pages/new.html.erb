@@ -1,0 +1,7 @@
+<% content_for :title, "New Page" %>
+<% content_for :description, "New Page" %>
+<% content_for :breadcrumb do %>
+  <%= render "breadcrumb", page: @page, action: "New" %>
+<% end %>
+
+<%= render "form", page: @page %>

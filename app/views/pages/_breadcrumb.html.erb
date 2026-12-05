@@ -1,0 +1,14 @@
+<%# locals: (page:, action: nil) %>
+<% crumbs = [
+     { icon: :collection, link: collections_path },
+     *page.collection.ancestors.map { |c| { link: collection_path(c), text: c.short_title } },
+     { link: collection_path(page.collection), text: page.collection.short_title }
+   ] %>
+<% if action.nil? %>
+  <% crumbs << { icon: :page, text: page.title } %>
+<% elsif page.new_record? %>
+  <% crumbs << { icon: :page, text: action } %>
+<% else %>
+  <% crumbs += [ { icon: :page, link: page_path(page), text: page.title }, { text: action } ] %>
+<% end %>
+<%= breadcrumbs(*crumbs) %>

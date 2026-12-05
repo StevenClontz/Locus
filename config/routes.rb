@@ -9,6 +9,10 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  root "pages#home"
+  root "landing#index"
+
+  resources :collections do
+    resources :pages, shallow: true, except: :index
+  end
+  get "/collections/:id/new", to: "collections#new_subcollection", as: "new_subcollection"
 end

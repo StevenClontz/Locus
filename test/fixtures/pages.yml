@@ -1,0 +1,30 @@
+about_research_papers:
+  title: "About Research Papers"
+  content: "This page provides information about the Research Papers collection."
+  collection: research_papers
+  visibility: public
+  order: 1
+
+call_for_papers:
+  title: "Call for Papers"
+  content: "Submit your work."
+  collection: research_papers
+  visibility: public
+  order: 2
+
+reviewer_notes:
+  title: "Reviewer Notes"
+  content: "Shared by link only."
+  collection: research_papers
+  visibility: unlisted
+
+organizer_drafts:
+  title: "Organizer Drafts"
+  content: "Not ready yet."
+  collection: research_papers
+  visibility: private
+
+about_conference_materials:
+  title: "About Conference Materials"
+  content: "This page provides information about the Conference Materials collection."
+  collection: conference_materials

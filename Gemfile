@@ -63,3 +63,8 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "ancestry", "~> 5.1"
+gem "cancancan", "~> 3.7"
+gem "kramdown", "~> 2.6"
+gem "marksmith", "~> 1.0"
