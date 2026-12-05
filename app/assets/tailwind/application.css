@@ -21,3 +21,15 @@
 .navbarMenuToggle:checked + .navbarMenu {
   display: block;
 }
+
+/* Marksmith editor: its class-based dark mode uses neutral greys. Re-point its
+   neutral palette at Locus colors while dark. (The layout sets .dark on <html>;
+   html.dark outranks Marksmith's own :root/:host variable definitions.) */
+html.dark {
+  --ms-color-neutral-200: var(--color-locus-cream);
+  --ms-color-neutral-300: var(--color-locus-cream);
+  --ms-color-neutral-500: color-mix(in oklab, var(--color-locus-peach) 55%, var(--color-locus-navy));
+  --ms-color-neutral-600: color-mix(in oklab, white 15%, var(--color-locus-navy));
+  --ms-color-neutral-700: color-mix(in oklab, white 10%, var(--color-locus-navy));
+  --ms-color-neutral-800: color-mix(in oklab, white 5%, var(--color-locus-navy));
+}

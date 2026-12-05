@@ -6,6 +6,17 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Locus">
     <meta name="mobile-web-app-capable" content="yes">
+    <script nonce="<%= content_security_policy_nonce %>">
+      // Mirror the system color scheme as a .dark class on <html>, for libraries
+      // (like Marksmith) that use class-based dark mode. Tailwind's own dark:
+      // variants follow prefers-color-scheme directly.
+      (() => {
+        const query = window.matchMedia("(prefers-color-scheme: dark)")
+        const apply = () => document.documentElement.classList.toggle("dark", query.matches)
+        apply()
+        query.addEventListener("change", apply)
+      })()
+    </script>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
