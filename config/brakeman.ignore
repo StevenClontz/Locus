@@ -1,0 +1,14 @@
+{
+  "ignored_warnings": [
+    {
+      "fingerprint": "b2ef9ca037e09c20a8a7b7aec14bd62b16fb830e3723adf3b6936529ed347bde",
+      "warning_type": "Remote Code Execution",
+      "check_name": "Ruby2Shell",
+      "message": "Ruby 3.4.9 has a critical remote code execution vulnerability (CVE-2026-132825). Upgrade to Ruby 3.4.13 or later",
+      "file": ".ruby-version",
+      "line": 1,
+      "note": "Temporarily ignored: 3.4.9 is the newest Ruby in the default Codespaces image. Remove this entry and bump .ruby-version once a patched Ruby is available there."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
