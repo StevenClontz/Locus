@@ -10,7 +10,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get page_url(@page)
     assert_response :success
     assert_select ".prose", text: /provides information/
-    assert_select "nav[aria-label=Pages] a[aria-current=page]", "About Research Papers"
+    assert_select "#collection-navbar a[aria-current=page]", "About Research Papers"
   end
 
   test "show as json" do

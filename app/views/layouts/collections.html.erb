@@ -45,13 +45,6 @@
           <% else %>
             <%= link_to @collection.title, @collection, class: "hover:underline" %>
           <% end %>
-          <% if @buttons.present? %>
-            <span class="hidden md:inline text-base">
-              <% @buttons.each do |button| %>
-                <%= menu_toggle(*button) %>
-              <% end %>
-            </span>
-          <% end %>
         </h1>
         <% if content_for?(:description) %>
           <h2 class="w-full font-thin text-gray-600 dark:text-locus-peach text-lg hidden md:block">
@@ -60,20 +53,15 @@
         <% end %>
       </div>
     </div>
-    <h2 class="md:hidden sm:w-[80%] w-[90%] font-thin text-gray-600 dark:text-locus-peach text-lg mx-auto flex flex-wrap gap-2 mb-3">
-      <% if content_for?(:description) %>
+    <% if content_for?(:description) %>
+      <h2 class="md:hidden sm:w-[80%] w-[90%] font-thin text-gray-600 dark:text-locus-peach text-lg mx-auto mb-3">
         <%= yield(:description) %>
-      <% end %>
-      <% if @buttons.present? %>
-        <% @buttons.each do |button| %>
-          <%= menu_toggle(*button) %>
-        <% end %>
-      <% end %>
-    </h2>
-
-    <% if @collection&.persisted? %>
-      <%= render "collections/pages_nav", collection: @collection %>
+      </h2>
     <% end %>
+
+    <%= render "collections/navbar",
+          collection: (@collection if @collection&.persisted?),
+          menus: @menus || [] %>
   </div>
 </section>
 <main class="m-auto w-full md:w-3/4 px-3">

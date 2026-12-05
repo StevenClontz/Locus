@@ -1,9 +1,8 @@
 <% content_for :title, "#{@page.title} | #{@page.collection.title}" %>
 <% if can? :manage, @page %>
-  <% @buttons = [ [
+  <% @menus = [ [
        "Admin",
        :key,
-       true,
        { icon: :edit, path: edit_page_path(@page), text: "Edit" },
        {
          path: page_path(@page),

@@ -1,0 +1,32 @@
+<%# locals: (collection:, menus: []) %>
+<%# Collection navbar: public pages as links on the left; dropdowns on the right
+    for the unlisted and private pages the visitor can read, followed by the
+    view's own menus (e.g. subcollections and admin actions). %>
+<% page_link = ->(p) { { icon: :page, text: p.title, path: page_path(p) } } %>
+<% public_pages = collection ? collection.public_pages.select { |p| can?(:read, p) } : [] %>
+<% unlisted_links = collection ? collection.unlisted_pages.select { |p| can?(:read, p) }.map(&page_link) : [] %>
+<% private_links = collection ? collection.private_pages.select { |p| can?(:read, p) }.map(&page_link) : [] %>
+<% menus = menus.select { |_text, _icon, *links| links.any? { |l| !l[:hidden] } } %>
+<% if public_pages.any? || unlisted_links.any? || private_links.any? || menus.any? %>
+  <nav id="collection-navbar" aria-label="<%= collection ? "#{collection.short_title} navigation" : "Collections navigation" %>"
+       class="sm:w-[80%] w-[90%] mx-auto mb-4 flex items-center gap-1 border-y border-gray-200 py-1 text-sm dark:border-locus-rose/40">
+    <%# Only the page links scroll, so the dropdowns aren't clipped. %>
+    <ul class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+      <% public_pages.each do |p| %>
+        <% current = current_page?(page_path(p)) %>
+        <li class="shrink-0">
+          <%= link_to p.title, page_path(p),
+                aria: { current: current ? "page" : nil },
+                class: "block rounded-md px-3 py-2 #{current ? "bg-locus-blush/50 font-semibold dark:bg-locus-rose/40" : "hover:bg-gray-100 dark:hover:bg-white/10"}" %>
+        </li>
+      <% end %>
+    </ul>
+    <div class="flex shrink-0 items-center">
+      <%= menu_toggle("Unlisted", :eye_slash, false, *unlisted_links) %>
+      <%= menu_toggle("Private", :lock, false, *private_links) %>
+      <% menus.each do |text, icon_name, *links| %>
+        <%= menu_toggle(text, icon_name, false, *links) %>
+      <% end %>
+    </div>
+  </nav>
+<% end %>

@@ -9,40 +9,46 @@ class CollectionsControllerTest < ActionDispatch::IntegrationTest
     get collections_url
     assert_response :success
     assert_select "h1", text: /Collections/
-    assert_select "a[href=?]", new_collection_path, text: /New Collection/
+    assert_select "#collection-navbar .navbarMenu a[href=?]", new_collection_path, text: /New Collection/
     assert_select "a", text: /Back to/, count: 0
     assert_select "h3", text: /Research Papers/
     assert_select "h3", text: /Mathematics/, count: 0
   end
 
-  test "show renders content, subcollections and page navbar" do
+  test "show renders content, subcollections and navbar" do
     get collection_url(@collection)
     assert_response :success
     assert_select "h1", text: /Research Papers/
+    assert_select "h1 label", count: 0
     assert_select ".prose strong", "Research Papers"
     assert_select "h2", text: /Areas:/
-    assert_select "nav[aria-label=Pages]" do
+    assert_select "#collection-navbar" do
       assert_select "ul > li > a", text: "About Research Papers"
       assert_select "ul > li > a", text: "Call for Papers"
       assert_select "ul > li > a", text: "Reviewer Notes", count: 0
       assert_select "ul .navbarMenu", count: 0
+      assert_select "label", text: /Unlisted/
       assert_select ".navbarMenu a", text: /Reviewer Notes/
       assert_select ".navbarMenu a", text: /Organizer Drafts/
+      assert_select ".navbarMenu a[href=?]", collection_path(collections(:mathematics)), text: /Math/
+      assert_select ".navbarMenu a[href=?]", edit_collection_path(@collection), text: /Edit/
+      assert_equal %w[Unlisted Private Areas Admin], css_select("label .select-none > span").map(&:text)
     end
   end
 
-  test "page navbar omits empty dropdowns" do
+  test "navbar omits empty dropdowns" do
     get collection_url(collections(:conference_materials))
-    assert_select "nav[aria-label=Pages]" do
+    assert_select "#collection-navbar" do
       assert_select "ul > li > a", text: "About Conference Materials"
-      assert_select ".navbarMenu", count: 0
+      assert_select "label", text: /Unlisted|Private|Subcollections/, count: 0
+      assert_select "label", text: /Admin/
     end
   end
 
-  test "page navbar is hidden when a collection has no pages" do
+  test "navbar has no page links when a collection has no pages" do
     get collection_url(collections(:mathematics))
     assert_response :success
-    assert_select "nav[aria-label=Pages]", count: 0
+    assert_select "#collection-navbar ul > li", count: 0
   end
 
   test "new" do

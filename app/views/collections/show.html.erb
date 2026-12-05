@@ -1,11 +1,17 @@
 <% content_for :title, @collection.title %>
 <% content_for :description, @collection.description %>
-<% @buttons = [] %>
+<% @menus = [] %>
+<% if @collection.children.any? %>
+  <% @menus << [
+       @collection.subcollection_name.pluralize,
+       :collection_outline,
+       *@collection.children.map { |c| { text: c.short_title, path: collection_path(c) } }
+     ] %>
+<% end %>
 <% if can? :manage, @collection %>
-  <% @buttons << [
+  <% @menus << [
        "Admin",
        :key,
-       true,
        { icon: :edit, path: edit_collection_path(@collection), text: "Edit" },
        { icon: :collection_outline, path: new_subcollection_path(@collection), text: "New #{@collection.subcollection_name}" },
        { icon: :page, path: new_collection_page_path(@collection), text: "New Page" },
@@ -17,14 +23,6 @@
          hidden: cannot?(:destroy, @collection),
          styles: "text-red-800"
        }
-     ] %>
-<% end %>
-<% if @collection.children.any? %>
-  <% @buttons << [
-       @collection.subcollection_name.pluralize,
-       :collection_outline,
-       true,
-       *@collection.children.map { |c| { text: c.short_title, path: collection_path(c) } }
      ] %>
 <% end %>
 <% content_for :breadcrumb do %>

@@ -1,10 +1,9 @@
 <% content_for :title, "Collections" %>
 <% content_for :description, "Browse every collection on Locus." %>
 <% if can? :create, Collection %>
-  <% @buttons = [ [
+  <% @menus = [ [
        "Admin",
        :key,
-       true,
        { icon: :collection_outline, path: new_collection_path, text: "New Collection" }
      ] ] %>
 <% end %>
