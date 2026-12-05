@@ -1,0 +1,5 @@
+<%# Locus logo that follows the visitor's light/dark color scheme. %>
+<picture>
+  <source srcset="<%= image_path "locus-bg-t-dark.svg" %>" media="(prefers-color-scheme: dark)">
+  <%= image_tag "locus-bg-t-light.svg", alt: "Locus", class: local_assigns.fetch(:class, "size-10") %>
+</picture>

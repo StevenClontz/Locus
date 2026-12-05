@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Brand palette, taken from the Locus logo. */
+@theme {
+  --color-locus-navy: #1b1638;
+  --color-locus-rose: #c2477f;
+  --color-locus-pink: #e07aa6;
+  --color-locus-blush: #f7b8d2;
+  --color-locus-gold: #f4c96b;
+  --color-locus-cream: #fff6dc;
+  --color-locus-peach: #f4cfbf;
+}
