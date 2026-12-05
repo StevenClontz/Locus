@@ -1,21 +1,21 @@
 <%# locals: (title:, description:, link_text:, link_url:, title_icon: nil, crumbs: []) %>
-<%= link_to link_url, class: "rounded-lg border border-gray-100 bg-white p-4 shadow-sm transition hover:shadow-lg sm:p-6" do %>
+<%= link_to link_url, class: "rounded-lg border border-gray-100 bg-white p-4 shadow-sm transition hover:shadow-lg sm:p-6 dark:border-locus-rose/40 dark:bg-white/5 dark:shadow-none dark:hover:border-locus-pink dark:hover:bg-white/10" do %>
   <% if crumbs.any? %>
     <%= breadcrumbs(*crumbs) %>
   <% end %>
 
-  <h3 class="mt-0.5 text-lg font-medium text-gray-900 mathjax">
+  <h3 class="mt-0.5 text-lg font-medium text-gray-900 dark:text-locus-cream mathjax">
     <%= title %>
     <% if title_icon %>
-      <span class="inline-block size-4 text-locus-rose"><%= icon title_icon %></span>
+      <span class="inline-block size-4 text-locus-rose dark:text-locus-blush"><%= icon title_icon %></span>
     <% end %>
   </h3>
 
-  <p class="mt-2 line-clamp-3 text-sm/relaxed text-gray-500 mathjax">
+  <p class="mt-2 line-clamp-3 text-sm/relaxed text-gray-500 dark:text-locus-peach mathjax">
     <%= description %>
   </p>
 
-  <p class="group mt-4 inline-flex items-center gap-1 text-sm font-medium text-locus-rose">
+  <p class="group mt-4 inline-flex items-center gap-1 text-sm font-medium text-locus-rose dark:text-locus-blush">
     <span><%= link_text %> <span aria-hidden="true">&rarr;</span></span>
   </p>
 <% end %>
