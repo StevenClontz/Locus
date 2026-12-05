@@ -78,4 +78,9 @@ Rails.application.configure do
 
   # Allow requests through GitHub Codespaces forwarded ports.
   config.hosts << /.*\.app\.github\.dev/
+
+  # The Codespaces port-forwarding proxy rewrites the Origin header to
+  # http://localhost:<port>, which fails Rails' CSRF origin check on every POST
+  # made through the forwarded URL. The authenticity token is still verified.
+  config.action_controller.forgery_protection_origin_check = false
 end
