@@ -1,5 +1,5 @@
 <span class="relative">
-  <label for="<%= menu_id %>" class="inline-flex items-center gap-2 rounded-md cursor-pointer ml-1 px-4 py-2 my-1 text-sm<% if button %> bg-white text-gray-700 drop-shadow-md<% end %>">
+  <label for="<%= menu_id %>" class="inline-flex items-center gap-2 rounded-md cursor-pointer ml-1 px-4 py-2 my-1 text-sm hover:bg-gray-100 dark:hover:bg-white/10<% if button %> bg-white text-gray-700 drop-shadow-md dark:bg-white/10 dark:text-locus-cream<% end %>">
     <span class="inline-flex items-center gap-2">
       <% if icon_name.present? %>
         <span class="size-4"><%= icon icon_name %></span>
@@ -8,9 +8,9 @@
     </span>
   </label>
   <input type="checkbox" id="<%= menu_id %>" class="navbarMenuToggle sr-only">
-  <span class="navbarMenu absolute z-40 my-1 right-0 w-48 bg-white rounded-md shadow-lg border border-gray-200">
+  <span class="navbarMenu absolute z-40 my-1 right-0 w-48 bg-white rounded-md shadow-lg border border-gray-200 dark:bg-locus-navy dark:border-locus-rose/40 dark:shadow-black/40">
     <% links.each do |link| %>
-      <% link_class = "select-none inline-flex w-full bg-white px-4 py-2 my-1 text-sm hover:font-semibold focus:relative #{link[:styles].presence || "text-locus-navy"}" %>
+      <% link_class = "select-none inline-flex w-full px-4 py-2 my-1 text-sm hover:font-semibold hover:bg-gray-50 dark:hover:bg-white/10 focus:relative #{link[:styles].presence || "text-locus-navy dark:text-locus-cream"}" %>
       <% if link[:disabled] %>
         <span class="<%= link_class %>">
           <% if link[:icon] %><span class="size-4 mr-2"><%= icon link[:icon] %></span><% end %>
