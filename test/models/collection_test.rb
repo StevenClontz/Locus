@@ -1,6 +1,9 @@
 require "test_helper"
 
 class CollectionTest < ActiveSupport::TestCase
+  include ActiveJob::TestHelper
+  include ActionDispatch::TestProcess::FixtureFile
+
   setup do
     @root = collections(:research_papers)
     @child = collections(:mathematics)
@@ -58,5 +61,63 @@ class CollectionTest < ActiveSupport::TestCase
 
   test "destroying a collection destroys its pages" do
     assert_difference("Page.count", -1) { collections(:conference_materials).destroy }
+  end
+
+  test "accepts an uploaded icon and banner" do
+    @root.icon = fixture_file_upload("icon.png", "image/png")
+    @root.banner = fixture_file_upload("icon.png", "image/png")
+    assert @root.valid?
+    assert @root.icon.variable?
+  end
+
+  test "resizes uploaded images" do
+    @root.update!(icon: fixture_file_upload("icon.png", "image/png"),
+                  banner: fixture_file_upload("icon.png", "image/png"))
+    icon = @root.icon.variant(:display).processed
+    assert_equal [ 400, 400 ], icon.image.blob.then { |b| b.analyze; [ b.metadata[:width], b.metadata[:height] ] }
+    assert @root.banner.variant(:display).processed.image.attached?
+  end
+
+  test "rejects non-image uploads" do
+    @root.icon = fixture_file_upload("notes.txt", "text/plain")
+    assert_not @root.valid?
+    assert_includes @root.errors[:icon].first, "must be a PNG"
+  end
+
+  test "rejects oversized uploads" do
+    @root.banner = fixture_file_upload("icon.png", "image/png")
+    @root.banner.blob.byte_size = Collection::MAX_IMAGE_SIZE + 1
+    assert_not @root.valid?
+    assert_includes @root.errors[:banner].first, "smaller than"
+  end
+
+  test "inherited_image prefers an upload, then a URL, then ancestors" do
+    assert_equal "https://example.com/banner.jpg", @child.inherited_image(:banner)
+    assert_nil @child.inherited_image(:icon)
+
+    @root.update!(icon: fixture_file_upload("icon.png", "image/png"))
+    assert_equal @root.icon.blob, @child.reload.inherited_image(:icon).blob
+
+    @child.update!(icon_url: "https://example.com/child.png")
+    assert_equal "https://example.com/child.png", @child.inherited_image(:icon)
+
+    @child.update!(icon: fixture_file_upload("icon.png", "image/png"))
+    assert_equal @child.icon.blob, @child.inherited_image(:icon).blob
+  end
+
+  test "remove_icon purges the uploaded icon" do
+    @root.update!(icon: fixture_file_upload("icon.png", "image/png"))
+    perform_enqueued_jobs do
+      @root.update!(remove_icon: true)
+    end
+    assert_not @root.reload.icon.attached?
+  end
+
+  test "remove_icon is ignored when a new icon is uploaded at the same time" do
+    @root.update!(icon: fixture_file_upload("icon.png", "image/png"))
+    perform_enqueued_jobs do
+      @root.update!(remove_icon: true, icon: fixture_file_upload("icon.png", "image/png"))
+    end
+    assert @root.reload.icon.attached?
   end
 end

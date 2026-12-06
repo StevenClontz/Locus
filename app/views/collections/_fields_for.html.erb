@@ -38,8 +38,11 @@
 </div>
 
 <div class="my-5">
-  <%= form.label :content, class: CssClass::LABEL do %>Content (supports Markdown)<% end %>
-  <%= form.marksmith :content, enable_file_uploads: false %>
+  <%= form.label :content, class: CssClass::LABEL do %>
+    Content
+    <span class="<%= CssClass::SUBLABEL %>">Markdown; drag, drop or paste files to upload them</span>
+  <% end %>
+  <%= form.marksmith :content, enable_file_uploads: true %>
   <%= render "errors", object: collection, attribute: :content %>
 </div>
 
@@ -69,17 +72,10 @@
   <%= render "errors", object: collection, attribute: :time_zone %>
 </div>
 
-<div class="mb-3">
-  <%= form.label :icon_url, class: CssClass::LABEL %>
-  <%= form.url_field :icon_url, class: CssClass::URL_FIELD %>
-  <%= render "errors", object: collection, attribute: :icon_url %>
-</div>
-
-<div class="mb-3">
-  <%= form.label :banner_url, class: CssClass::LABEL %>
-  <%= form.url_field :banner_url, class: CssClass::URL_FIELD %>
-  <%= render "errors", object: collection, attribute: :banner_url %>
-</div>
+<%= render "image_fields", form: form, collection: collection, kind: :icon,
+      hint: "Square image, shown at 400×400" %>
+<%= render "image_fields", form: form, collection: collection, kind: :banner,
+      hint: "Wide image shown behind the title" %>
 
 <div class="mb-3 flex items-center gap-2" data-controller="theme-color">
   <%= form.label :set_theme_color, class: CssClass::LABEL %>

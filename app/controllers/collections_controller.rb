@@ -49,7 +49,8 @@ class CollectionsController < ApplicationController
     def collection_params
       ps = params.require(:collection).permit(
         :title, :short_title, :description, :content, :parent_id, :subcollection_name,
-        :time_zone, :order, :icon_url, :banner_url, :theme_color
+        :time_zone, :order, :icon_url, :banner_url, :theme_color,
+        :icon, :banner, :remove_icon, :remove_banner
       )
       ps[:theme_color] = nil if params[:collection][:set_theme_color] == "0"
       ps

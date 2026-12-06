@@ -5,8 +5,11 @@
 </div>
 
 <div class="my-5">
-  <%= form.label :content, class: CssClass::LABEL do %>Content (supports Markdown)<% end %>
-  <%= form.marksmith :content, enable_file_uploads: false %>
+  <%= form.label :content, class: CssClass::LABEL do %>
+    Content
+    <span class="<%= CssClass::SUBLABEL %>">Markdown; drag, drop or paste files to upload them</span>
+  <% end %>
+  <%= form.marksmith :content, enable_file_uploads: true %>
   <%= render "errors", object: page, attribute: :content %>
 </div>
 

@@ -1,12 +1,12 @@
 <% content_for :content do %>
-<% banner_url = @collection&.inherited(:banner_url) %>
-<% icon_url = @collection&.inherited(:icon_url) %>
+<% banner_url = image_source(@collection&.inherited_image(:banner)) %>
+<% icon_url = image_source(@collection&.inherited_image(:icon)) %>
 <section class="w-full">
   <div class="flex flex-col">
     <!-- Cover image -->
     <% if banner_url.present? %>
       <div class="bg-center bg-cover w-full xl:h-[20rem] lg:h-[18rem] md:h-[16rem] sm:h-[14rem] h-[11rem]"
-           style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url('<%= banner_url %>')">
+           style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url(<%= banner_url.to_json %>)">
     <% else %>
       <div class="w-full bg-linear-to-br from-locus-navy via-locus-rose to-locus-pink xl:h-[20rem] lg:h-[18rem] md:h-[16rem] sm:h-[14rem] h-[11rem]">
     <% end %>

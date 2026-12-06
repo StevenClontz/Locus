@@ -1,0 +1,32 @@
+<%# locals: (form:, collection:, kind:, hint:) %>
+<% attachment = collection.public_send(kind) %>
+<% saved = attachment.attached? && attachment.blob.persisted? %>
+<fieldset class="mb-5">
+  <legend class="<%= CssClass::LABEL %>">
+    <%= kind.to_s.humanize %>
+    <span class="<%= CssClass::SUBLABEL %>"><%= hint %>; inherited from the parent when blank</span>
+  </legend>
+
+  <div class="mt-2 flex flex-wrap items-center gap-4">
+    <% if saved %>
+      <%= image_tag image_source(attachment), alt: "Current #{kind}",
+            class: "#{kind == :icon ? "size-16" : "h-16 max-w-64"} rounded-md border border-gray-200 object-cover dark:border-locus-rose/40" %>
+    <% end %>
+    <%= form.file_field kind, accept: Collection::IMAGE_CONTENT_TYPES.join(","), class: CssClass::FILE_UPLOAD + " max-w-md" %>
+    <% if saved %>
+      <%= form.label "remove_#{kind}", class: "#{CssClass::LABEL} inline-flex items-center gap-1" do %>
+        <%= form.checkbox "remove_#{kind}", class: CssClass::CHECK_BOX %>
+        Remove uploaded <%= kind %>
+      <% end %>
+    <% end %>
+  </div>
+  <%= render "errors", object: collection, attribute: kind %>
+
+  <div class="mt-2">
+    <%= form.label "#{kind}_url", class: CssClass::SUBLABEL do %>
+      …or an image URL (used when nothing is uploaded)
+    <% end %>
+    <%= form.url_field "#{kind}_url", class: CssClass::URL_FIELD %>
+    <%= render "errors", object: collection, attribute: "#{kind}_url" %>
+  </div>
+</fieldset>

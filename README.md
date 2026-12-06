@@ -10,6 +10,8 @@ connects those who love math.
 - Hotwire (Turbo + Stimulus) via importmap
 - Tailwind CSS v4 (`tailwindcss-rails`, no Node build step)
 - Solid Queue, Solid Cache, Solid Cable
+- Active Storage (local disk in development) for collection icons and banners and
+  for files uploaded through the Markdown editor; libvips resizes images
 
 ## Development (GitHub Codespaces)
 
@@ -21,6 +23,8 @@ bin/dev     # starts the server (and PostgreSQL, if it stopped) on port 3000
 ```
 
 `bin/setup --skip-server` prepares everything without starting the server.
+`bin/packages` installs other system libraries the app needs (libvips, for
+resizing uploaded images).
 `bin/postgres` installs PostgreSQL (via apt) on first run, starts it, and creates a
 superuser role for the current user. The databases connect over the local socket,
 so no password is needed.

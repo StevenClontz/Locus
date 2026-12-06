@@ -15,6 +15,9 @@ FileUtils.chdir APP_ROOT do
   # Provides a local PostgreSQL server (installs it on first run in Codespaces).
   system! "bin/postgres"
 
+  # Installs other system libraries (e.g. libvips for image uploads).
+  system! "bin/packages"
+
   puts "\n== Installing dependencies =="
   system("bundle check") || system!("bundle install")
 

@@ -54,4 +54,20 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Page.count", -1) { delete page_url(@page) }
     assert_redirected_to collection_url(@collection)
   end
+
+  test "renders images uploaded through the markdown editor" do
+    blob = ActiveStorage::Blob.create_and_upload!(io: file_fixture("icon.png").open, filename: "icon.png")
+    path = "/rails/active_storage/blobs/redirect/#{blob.signed_id}/icon.png"
+    @page.update!(content: "![Logo](#{path})")
+    get page_url(@page)
+    assert_select ".prose img[src=?][alt=Logo]", path
+
+    get path
+    assert_response :redirect
+  end
+
+  test "markdown editor has uploads enabled" do
+    get edit_page_url(@page)
+    assert_select "[data-controller~=marksmith][data-marksmith-file-uploads-enabled-value=true]"
+  end
 end

@@ -5,6 +5,16 @@ module ApplicationHelper
     render "icons/#{name}", css_class: css_class, title: "Icon: #{name.to_s.humanize}"
   end
 
+  # URL for an image that is either an Active Storage attachment (served as
+  # its :display variant when it can be resized) or a plain URL string.
+  def image_source(image)
+    case image
+    when String then image
+    when ActiveStorage::Attached::One
+      image.variable? ? url_for(image.variant(:display)) : url_for(image)
+    end
+  end
+
   # Breadcrumb trail. Each crumb is a hash with optional :icon, :link and :text.
   def breadcrumbs(*crumbs)
     render "shared/breadcrumbs", crumbs: crumbs

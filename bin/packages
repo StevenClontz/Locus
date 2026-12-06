@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Install system libraries the app needs that the default GitHub Codespaces
+# image lacks. Idempotent: safe to run on every `bin/setup`.
+#   libvips - resizes uploaded images (Active Storage variants)
+set -euo pipefail
+
+if ! ldconfig -p | grep -q libvips; then
+  echo "== Installing libvips =="
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libvips >/dev/null
+fi

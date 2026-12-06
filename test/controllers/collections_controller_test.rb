@@ -105,4 +105,43 @@ class CollectionsControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Collection.count", -1) { delete collection_url(child) }
     assert_redirected_to collection_url(@collection)
   end
+
+  test "uploads an icon and banner and shows them in the layout" do
+    patch collection_url(@collection), params: { collection: {
+      icon: fixture_file_upload("icon.png", "image/png"),
+      banner: fixture_file_upload("icon.png", "image/png")
+    } }
+    assert_redirected_to collection_url(@collection)
+    @collection.reload
+    assert @collection.icon.attached?
+    assert @collection.banner.attached?
+
+    get collection_url(collections(:mathematics))
+    assert_select "img[src*='/rails/active_storage/representations/']"
+    assert_select "div[style*='/rails/active_storage/representations/']"
+  end
+
+  test "rejects a non-image icon" do
+    patch collection_url(@collection), params: { collection: { icon: fixture_file_upload("notes.txt", "text/plain") } }
+    assert_response :unprocessable_entity
+    assert_select "li", text: /Icon must be a PNG/
+  end
+
+  test "edit form offers upload, removal and URL fields" do
+    @collection.update!(icon: fixture_file_upload("icon.png", "image/png"))
+    get edit_collection_url(@collection)
+    assert_select "form[enctype='multipart/form-data']"
+    assert_select "input[type=file][name='collection[icon]']"
+    assert_select "input[type=file][name='collection[banner]']"
+    assert_select "input[type=checkbox][name='collection[remove_icon]']"
+    assert_select "input[type=checkbox][name='collection[remove_banner]']", count: 0
+    assert_select "input[name='collection[banner_url]']"
+  end
+
+  test "banner URL is escaped inside the inline style" do
+    @collection.update!(banner_url: "https://example.com/a');background:red;('")
+    get collection_url(@collection)
+    style = css_select("div[style*='background-image']").first["style"]
+    assert_includes style, %(url("https://example.com/a');background:red;('"))
+  end
 end
