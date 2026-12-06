@@ -1,4 +1,8 @@
 # Demo data for development. Idempotent: run with `bin/rails db:seed`.
+#
+# Only runs in development: `db:prepare` seeds a freshly created database, and
+# a production deploy must not get demo data.
+return unless Rails.env.development?
 
 conference = Collection.find_or_create_by!(title: "Joint Mathematics Workshop") do |c|
   c.short_title = "JMW"

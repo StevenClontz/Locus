@@ -31,6 +31,23 @@ so no password is needed.
 
 The same steps work on any Debian/Ubuntu machine with passwordless `sudo`.
 
+## Production
+
+Production runs on Hatchbox (JoyfulMathOrgServer). The primary database is
+PostgreSQL (`DATABASE_URL`). Solid Cache, Solid Queue and Solid Cable each use
+a Hatchbox SQLite database, attached to the app under these environment
+variables, which hold the database file paths:
+
+| Database | Environment variable  |
+| -------- | --------------------- |
+| cache    | `CACHE_DATABASE_PATH` |
+| queue    | `QUEUE_DATABASE_PATH` |
+| cable    | `CABLE_DATABASE_PATH` |
+
+Either `bin/rails db:prepare` or `bin/rails db:migrate` sets up all four
+databases. Background jobs need a Solid Queue worker: run `bin/jobs` as a
+process, or set `SOLID_QUEUE_IN_PUMA=1` to run it inside Puma.
+
 ## Checks
 
 ```sh

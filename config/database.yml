@@ -85,20 +85,29 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  primary: &primary_production
+  primary:
     <<: *default
     database: locus_production
     username: locus
     password: <%= ENV["LOCUS_DATABASE_PASSWORD"] %>
-  cache:
-    <<: *primary_production
-    database: locus_production_cache
+
+  # Solid Cache, Solid Queue and Solid Cable each use their own SQLite database
+  # (Hatchbox SQLite databases on JoyfulMathOrgServer). Hatchbox passes each
+  # one's file path in the environment variable it was attached with; attach
+  # them as CACHE_DATABASE_PATH, QUEUE_DATABASE_PATH and CABLE_DATABASE_PATH.
+  # The fallbacks (under storage/) only keep tasks such as assets:precompile
+  # working when the variables are absent.
+  cache: &sqlite_production
+    adapter: sqlite3
+    database: <%= ENV.fetch("CACHE_DATABASE_PATH", "storage/production_cache.sqlite3") %>
+    max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+    timeout: 5000
     migrations_paths: db/cache_migrate
   queue:
-    <<: *primary_production
-    database: locus_production_queue
+    <<: *sqlite_production
+    database: <%= ENV.fetch("QUEUE_DATABASE_PATH", "storage/production_queue.sqlite3") %>
     migrations_paths: db/queue_migrate
   cable:
-    <<: *primary_production
-    database: locus_production_cable
+    <<: *sqlite_production
+    database: <%= ENV.fetch("CABLE_DATABASE_PATH", "storage/production_cable.sqlite3") %>
     migrations_paths: db/cable_migrate
