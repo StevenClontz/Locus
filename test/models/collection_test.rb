@@ -39,8 +39,8 @@ class CollectionTest < ActiveSupport::TestCase
   end
 
   test "inherited falls back to ancestors" do
-    assert_equal "https://example.com/banner.jpg", @child.inherited(:banner_url)
-    assert_nil @child.inherited(:icon_url)
+    assert_equal "Welcome to the **Research Papers** collection.", @child.inherited(:content)
+    assert_nil @child.inherited(:theme_color)
   end
 
   test "time zone is inherited, defaulting to UTC" do
@@ -91,18 +91,20 @@ class CollectionTest < ActiveSupport::TestCase
     assert_includes @root.errors[:banner].first, "smaller than"
   end
 
-  test "inherited_image prefers an upload, then a URL, then ancestors" do
-    assert_equal "https://example.com/banner.jpg", @child.inherited_image(:banner)
+  test "inherited_image prefers its own upload, then ancestors" do
     assert_nil @child.inherited_image(:icon)
 
     @root.update!(icon: fixture_file_upload("icon.png", "image/png"))
     assert_equal @root.icon.blob, @child.reload.inherited_image(:icon).blob
 
-    @child.update!(icon_url: "https://example.com/child.png")
-    assert_equal "https://example.com/child.png", @child.inherited_image(:icon)
-
     @child.update!(icon: fixture_file_upload("icon.png", "image/png"))
     assert_equal @child.icon.blob, @child.inherited_image(:icon).blob
+  end
+
+  test "inherited_image skips an upload marked for removal" do
+    @root.update!(icon: fixture_file_upload("icon.png", "image/png"))
+    @root.remove_icon = true
+    assert_nil @root.inherited_image(:icon)
   end
 
   test "remove_icon purges the uploaded icon" do

@@ -127,7 +127,7 @@ class CollectionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "li", text: /Icon must be a PNG/
   end
 
-  test "edit form offers upload, removal and URL fields" do
+  test "edit form offers upload and removal fields" do
     @collection.update!(icon: fixture_file_upload("icon.png", "image/png"))
     get edit_collection_url(@collection)
     assert_select "form[enctype='multipart/form-data']"
@@ -135,13 +135,6 @@ class CollectionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[type=file][name='collection[banner]']"
     assert_select "input[type=checkbox][name='collection[remove_icon]']"
     assert_select "input[type=checkbox][name='collection[remove_banner]']", count: 0
-    assert_select "input[name='collection[banner_url]']"
-  end
-
-  test "banner URL is escaped inside the inline style" do
-    @collection.update!(banner_url: "https://example.com/a');background:red;('")
-    get collection_url(@collection)
-    style = css_select("div[style*='background-image']").first["style"]
-    assert_includes style, %(url("https://example.com/a');background:red;('"))
+    assert_select "input[name$='_url]']", count: 0
   end
 end

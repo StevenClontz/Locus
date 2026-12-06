@@ -1,12 +1,12 @@
 <% content_for :content do %>
-<% banner_url = image_source(@collection&.inherited_image(:banner)) %>
-<% icon_url = image_source(@collection&.inherited_image(:icon)) %>
+<% banner_src = image_source(@collection&.inherited_image(:banner)) %>
+<% icon_src = image_source(@collection&.inherited_image(:icon)) %>
 <section class="w-full">
   <div class="flex flex-col">
     <!-- Cover image -->
-    <% if banner_url.present? %>
+    <% if banner_src.present? %>
       <div class="bg-center bg-cover w-full xl:h-[20rem] lg:h-[18rem] md:h-[16rem] sm:h-[14rem] h-[11rem]"
-           style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url(<%= banner_url.to_json %>)">
+           style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url(<%= banner_src.to_json %>)">
     <% else %>
       <div class="w-full bg-linear-to-br from-locus-navy via-locus-rose to-locus-pink xl:h-[20rem] lg:h-[18rem] md:h-[16rem] sm:h-[14rem] h-[11rem]">
     <% end %>
@@ -22,8 +22,8 @@
     <!-- Avatar and title -->
     <div class="sm:w-[80%] w-[90%] mx-auto mb-4 flex">
       <% avatar_class = "bg-white rounded-md drop-shadow-lg border-2 border-gray-300 dark:border-locus-rose/60 lg:w-[12rem] lg:h-[12rem] md:w-[10rem] md:h-[10rem] sm:w-[8rem] sm:h-[8rem] w-[7rem] h-[7rem] shrink-0 relative lg:bottom-[5rem] lg:mb-[-5rem] sm:bottom-[4rem] sm:mb-[-5rem] bottom-[3rem] mb-[-3rem]" %>
-      <% if icon_url.present? %>
-        <%= image_tag icon_url, alt: "", class: avatar_class %>
+      <% if icon_src.present? %>
+        <%= image_tag icon_src, alt: "", class: avatar_class %>
       <% else %>
         <%= image_tag "locus-bg-t-light.svg", alt: "", class: "#{avatar_class} p-2" %>
       <% end %>

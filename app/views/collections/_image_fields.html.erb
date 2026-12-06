@@ -21,12 +21,4 @@
     <% end %>
   </div>
   <%= render "errors", object: collection, attribute: kind %>
-
-  <div class="mt-2">
-    <%= form.label "#{kind}_url", class: CssClass::SUBLABEL do %>
-      …or an image URL (used when nothing is uploaded)
-    <% end %>
-    <%= form.url_field "#{kind}_url", class: CssClass::URL_FIELD %>
-    <%= render "errors", object: collection, attribute: "#{kind}_url" %>
-  </div>
 </fieldset>

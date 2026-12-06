@@ -35,8 +35,7 @@ class Collection < ApplicationRecord
   end
 
   # The icon or banner to show (:icon or :banner): this collection's upload,
-  # else its URL, else the nearest ancestor's. Returns an attachment, a URL
-  # string, or nil.
+  # else the nearest ancestor's. Returns an attachment, or nil.
   def inherited_image(kind)
     attachment = public_send(kind)
     # Skip uploads that are marked for removal or not yet saved (e.g. one that
@@ -44,7 +43,7 @@ class Collection < ApplicationRecord
     if attachment.attached? && attachment.blob.persisted? && !public_send("remove_#{kind}")
       return attachment
     end
-    public_send("#{kind}_url").presence || parent&.inherited_image(kind)
+    parent&.inherited_image(kind)
   end
 
   # What this collection is called by its parent (e.g. "Session").
