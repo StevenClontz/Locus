@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
   <style>
     .curve { stroke: #1b1638; }
-    .dot { fill: #c2477f; }
+    .dot { fill: #1b1638; }
     @media (prefers-color-scheme: dark) {
       .curve { stroke: #f4cfbf; }
       .dot { fill: #f4cfbf; }
