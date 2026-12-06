@@ -56,6 +56,21 @@
           <span class="size-5"><%= icon :collection %></span>
           <span>Collections</span>
         <% end %>
+        <div class="ml-auto flex items-center gap-2 text-sm">
+          <% if user_signed_in? %>
+            <% if current_user.site_admin? %>
+              <span class="rounded-full bg-locus-gold/30 px-2 py-0.5 text-xs font-medium text-locus-navy dark:bg-locus-gold/20 dark:text-locus-gold">Site admin</span>
+            <% end %>
+            <%= menu_toggle(current_user.full_name, :user, false,
+                  { icon: :edit, text: "Edit profile", path: edit_user_registration_path },
+                  { icon: :key, text: "Sign out", path: destroy_user_session_path, method: :delete }) %>
+          <% elsif !current_page?(new_user_session_path) %>
+            <%= link_to new_user_session_path, class: "flex items-center gap-2 font-medium hover:text-locus-rose dark:hover:text-locus-blush" do %>
+              <span class="size-5"><%= icon :user %></span>
+              <span>Sign in</span>
+            <% end %>
+          <% end %>
+        </div>
       </nav>
     </header>
 

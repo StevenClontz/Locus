@@ -1,6 +1,6 @@
 <% content_for :title, "Collections" %>
 <% content_for :description, "Browse every collection on Locus." %>
-<% if can? :create, Collection %>
+<% if can? :create, Collection.new %>
   <% @menus = [ [
        "Admin",
        :key,

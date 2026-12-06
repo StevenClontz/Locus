@@ -58,7 +58,12 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  # APP_HOST is the public hostname, e.g. the domain Hatchbox serves the app on.
+  config.action_mailer.default_url_options = { host: ENV["APP_HOST"], protocol: "https" }
+
+  # Send email through Postmark (https://postmarkapp.com).
+  config.action_mailer.delivery_method = :postmark
+  config.action_mailer.postmark_settings = { api_token: ENV["POSTMARK_API_TOKEN"] }
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {

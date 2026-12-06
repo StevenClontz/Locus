@@ -1,0 +1,9 @@
+Hello<%= " #{@resource.first_name}" if @resource.first_name.present? %>,
+
+Use the link below to sign in to Locus as <%= @resource.email %>:
+
+<%= magic_link_url(@resource, @scope_name => { email: @resource.email, token: @token, remember_me: @remember_me }) %>
+
+This link works once and expires in <%= Devise.passwordless_login_within.inspect %>.
+
+If you didn't ask to sign in, you can ignore this email.

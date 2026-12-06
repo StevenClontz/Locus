@@ -37,8 +37,18 @@ Rails.application.configure do
   # Make template changes take effect immediately.
   config.action_mailer.perform_caching = false
 
-  # Set localhost to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
+  # Links in emails point at the Codespaces forwarded URL when running in a
+  # Codespace, otherwise at localhost.
+  config.action_mailer.default_url_options =
+    if ENV["CODESPACE_NAME"].present? && ENV["GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN"].present?
+      { protocol: "https", host: "#{ENV["CODESPACE_NAME"]}-#{ENV.fetch("PORT", 3000)}.#{ENV["GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN"]}" }
+    else
+      { host: "localhost", port: ENV.fetch("PORT", 3000) }
+    end
+
+  # Show sent emails in the browser at /letter_opener instead of sending them.
+  config.action_mailer.delivery_method = :letter_opener_web
+  config.action_mailer.perform_deliveries = true
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log

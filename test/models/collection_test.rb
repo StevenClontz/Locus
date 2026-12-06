@@ -122,4 +122,39 @@ class CollectionTest < ActiveSupport::TestCase
     end
     assert @root.reload.icon.attached?
   end
+
+  test "admins of a collection also administer its subcollections" do
+    organizer = users(:organizer)
+    assert @root.has_admin?(organizer)
+    assert @child.has_admin?(organizer)
+    assert_not collections(:conference_materials).has_admin?(organizer)
+    assert_not @root.has_admin?(users(:member))
+    assert_not @root.has_admin?(nil)
+    assert_includes @child.admin_users, organizer
+    assert_equal [ "organizer@example.com" ], @child.inherited_admin_emails
+    assert_equal "", @child.admin_emails
+  end
+
+  test "admin emails add and remove admins, creating unknown accounts" do
+    @root.update!(admin_emails: "member@example.com,  Someone.New@Example.com")
+    assert_equal "member@example.com, someone.new@example.com", @root.reload.admin_emails
+    assert_not @root.has_admin?(users(:organizer))
+    new_user = User.find_by!(email: "someone.new@example.com")
+    assert @child.has_admin?(new_user)
+
+    @root.update!(admin_emails: "")
+    assert_empty @root.reload.admins
+    assert User.exists?(new_user.id)
+  end
+
+  test "rejects invalid admin emails and keeps the admins" do
+    assert_not @root.update(admin_emails: "organizer@example.com, nope")
+    assert_includes @root.errors[:admin_emails], "contains an invalid email: nope"
+    assert @root.reload.has_admin?(users(:organizer))
+  end
+
+  test "saving without admin emails leaves admins alone" do
+    @root.update!(title: "Renamed")
+    assert @root.reload.has_admin?(users(:organizer))
+  end
 end

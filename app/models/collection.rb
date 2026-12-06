@@ -4,6 +4,8 @@ class Collection < ApplicationRecord
 
   has_ancestry
   has_many :pages, dependent: :destroy
+  has_many :admins, dependent: :destroy
+  has_many :direct_admin_users, through: :admins, source: :user
 
   has_one_attached :icon do |attachable|
     attachable.variant :display, resize_to_fill: [ 400, 400 ]
@@ -21,6 +23,8 @@ class Collection < ApplicationRecord
   validates :short_title, presence: true
   validates :time_zone, inclusion: { in: ->(_) { ActiveSupport::TimeZone.all.map(&:name) } }, allow_blank: true
   validate :images_are_valid
+  validate :admin_emails_are_valid
+  after_save :sync_admins
 
   default_scope { order(:order, :title) }
 
@@ -44,6 +48,31 @@ class Collection < ApplicationRecord
       return attachment
     end
     parent&.inherited_image(kind)
+  end
+
+  # Users who administer this collection directly or through an ancestor.
+  def admin_users
+    User.where(id: Admin.where(collection_id: path_ids).select(:user_id))
+  end
+
+  def has_admin?(user)
+    return false if user.blank?
+    Admin.exists?(collection_id: path_ids.compact, user_id: user.id)
+  end
+
+  # Comma-separated emails of this collection's direct admins (form field).
+  # Saving adds and removes admins to match, creating accounts for new emails.
+  def admin_emails
+    @admin_emails || direct_admin_users.pluck(:email).sort.join(", ")
+  end
+
+  def admin_emails=(value)
+    @admin_emails = value.to_s
+  end
+
+  # Emails of admins inherited from ancestors (shown as a hint in the form).
+  def inherited_admin_emails
+    User.where(id: Admin.where(collection_id: ancestor_ids).select(:user_id)).order(:email).pluck(:email)
   end
 
   # What this collection is called by its parent (e.g. "Session").
@@ -84,6 +113,25 @@ class Collection < ApplicationRecord
   end
 
   private
+
+    def parsed_admin_emails
+      @admin_emails.to_s.split(/[\s,;]+/).map { |email| email.strip.downcase }.compact_blank.uniq
+    end
+
+    def admin_emails_are_valid
+      return if @admin_emails.nil?
+      parsed_admin_emails.reject { |email| email.match?(URI::MailTo::EMAIL_REGEXP) }.each do |email|
+        errors.add(:admin_emails, "contains an invalid email: #{email}")
+      end
+    end
+
+    def sync_admins
+      return if @admin_emails.nil?
+      users = parsed_admin_emails.map { |email| User.find_or_create_by!(email: email) }
+      admins.where.not(user_id: users.map(&:id)).destroy_all
+      users.each { |user| admins.find_or_create_by!(user: user) }
+      @admin_emails = nil
+    end
 
     def images_are_valid
       %i[icon banner].each do |kind|

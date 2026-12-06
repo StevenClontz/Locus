@@ -2,6 +2,7 @@ require "test_helper"
 
 class PagesControllerTest < ActionDispatch::IntegrationTest
   setup do
+    sign_in users(:site_admin)
     @page = pages(:about_research_papers)
     @collection = @page.collection
   end

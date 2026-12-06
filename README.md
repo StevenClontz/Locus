@@ -31,6 +31,21 @@ so no password is needed.
 
 The same steps work on any Debian/Ubuntu machine with passwordless `sudo`.
 
+### Accounts
+
+People sign in with emailed, single-use links (Devise with
+`devise-passwordless`); there are no passwords. In development, sent emails
+appear at `/letter_opener`, and their links point at the Codespaces forwarded
+URL for port 3000. The seeds create two accounts: `admin@example.com` (a site
+admin) and `organizer@example.com` (an admin of the demo workshop).
+
+- **Site admins** can manage everything. Grant or remove the role with
+  `bin/rails "users:make_admin[email]"` and `bin/rails "users:revoke_admin[email]"`.
+- **Collection admins** manage a collection, its subcollections and their pages.
+  They are listed in the collection's "Admin emails" field; listing an email
+  with no account creates one, and that person fills in their profile the
+  first time they sign in.
+
 ## Production
 
 Production runs on Hatchbox (JoyfulMathOrgServer). The primary database is
@@ -43,6 +58,14 @@ variables, which hold the database file paths:
 | cache    | `CACHE_DATABASE_PATH` |
 | queue    | `QUEUE_DATABASE_PATH` |
 | cable    | `CABLE_DATABASE_PATH` |
+
+Email is sent through Postmark. Set:
+
+| Environment variable | Purpose |
+| -------------------- | ------- |
+| `APP_HOST`           | Public hostname, used in links in emails |
+| `POSTMARK_API_TOKEN` | Postmark server API token |
+| `MAIL_FROM`          | Sender, e.g. `Locus <no-reply@joyfulmath.org>` (the default); must be a Postmark sender signature or verified domain |
 
 Either `bin/rails db:prepare` or `bin/rails db:migrate` sets up all four
 databases. Background jobs need a Solid Queue worker: run `bin/jobs` as a

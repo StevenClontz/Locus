@@ -1,0 +1,26 @@
+<% content_for :title, "Create an account" %>
+
+<div class="mx-auto max-w-xl">
+  <h1 class="mb-2 text-2xl font-semibold">Create an account</h1>
+  <p class="mb-6 text-sm text-gray-600 dark:text-locus-peach">
+    Locus signs you in with emailed links, so there's no password to choose.
+  </p>
+
+  <%= form_with model: resource, scope: resource_name, url: registration_path(resource_name) do |form| %>
+    <div class="mb-3">
+      <%= form.label :email, class: CssClass::LABEL %>
+      <%= form.email_field :email, autofocus: resource.email.blank?, autocomplete: "email", required: true, class: CssClass::EMAIL_FIELD %>
+      <%= render "errors", object: resource, attribute: :email %>
+    </div>
+
+    <%= render "profile_fields", form: form, user: resource %>
+
+    <span class="<%= CssClass::BUTTON_BAR %>">
+      <%= form.submit "Create account", class: CssClass::SUBMIT %>
+    </span>
+  <% end %>
+
+  <p class="mt-6 text-sm">
+    Already have an account? <%= link_to "Sign in", new_session_path(resource_name), class: CssClass::LINK %>
+  </p>
+</div>

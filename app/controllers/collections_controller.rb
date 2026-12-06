@@ -31,7 +31,9 @@ class CollectionsController < ApplicationController
   end
 
   def update
-    if @collection.update(collection_params)
+    @collection.assign_attributes(collection_params)
+    authorize_new_parent if @collection.ancestry_changed?
+    if @collection.save
       redirect_to @collection, notice: "#{@collection.collection_name} was successfully updated."
     else
       render :edit, status: :unprocessable_entity
@@ -46,11 +48,17 @@ class CollectionsController < ApplicationController
 
   private
 
+    # Moving a collection needs permission to manage where it's going; only
+    # site admins can make it a root collection.
+    def authorize_new_parent
+      authorize! :manage, @collection.parent || Collection.new
+    end
+
     def collection_params
       ps = params.require(:collection).permit(
         :title, :short_title, :description, :content, :parent_id, :subcollection_name,
         :time_zone, :order, :theme_color,
-        :icon, :banner, :remove_icon, :remove_banner
+        :icon, :banner, :remove_icon, :remove_banner, :admin_emails
       )
       ps[:theme_color] = nil if params[:collection][:set_theme_color] == "0"
       ps

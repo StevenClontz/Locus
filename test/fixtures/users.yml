@@ -1,0 +1,24 @@
+site_admin:
+  email: admin@example.com
+  site_admin: true
+  first_name: Ada
+  last_name: Admin
+  affiliation: Locus
+  position: Site administrator
+  position_type: staff
+
+organizer:
+  email: organizer@example.com
+  first_name: Olive
+  last_name: Organizer
+  affiliation: Example University
+  position: Professor of Mathematics
+  position_type: faculty
+
+member:
+  email: member@example.com
+  first_name: Max
+  last_name: Member
+  affiliation: Example College
+  position: Graduate student
+  position_type: grad_student

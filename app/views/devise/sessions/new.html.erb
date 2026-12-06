@@ -1,0 +1,30 @@
+<% content_for :title, "Sign in" %>
+
+<div class="mx-auto max-w-md">
+  <h1 class="mb-2 text-2xl font-semibold">Sign in</h1>
+  <p class="mb-6 text-sm text-gray-600 dark:text-locus-peach">
+    Enter your email and we'll send you a link to sign in. No password needed.
+  </p>
+
+  <%= form_with model: resource, scope: resource_name, url: session_path(resource_name) do |form| %>
+    <div class="mb-3">
+      <%= form.label :email, class: CssClass::LABEL %>
+      <%= form.email_field :email, autofocus: true, autocomplete: "email", required: true, class: CssClass::EMAIL_FIELD %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <div class="mb-5 flex items-center gap-2">
+        <%= form.checkbox :remember_me, class: CssClass::CHECK_BOX %>
+        <%= form.label :remember_me, "Keep me signed in on this device", class: CssClass::LABEL %>
+      </div>
+    <% end %>
+
+    <span class="<%= CssClass::BUTTON_BAR %>">
+      <%= form.submit "Email me a sign-in link", class: CssClass::SUBMIT %>
+    </span>
+  <% end %>
+
+  <p class="mt-6 text-sm">
+    New to Locus? <%= link_to "Create an account", new_registration_path(resource_name), class: CssClass::LINK %>
+  </p>
+</div>
