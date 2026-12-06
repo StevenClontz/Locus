@@ -13,6 +13,21 @@
   --color-locus-peach: #f4cfbf;
 }
 
+/* Dark-mode selects: the open option list doesn't reliably follow the
+   select's own (translucent) background, so set it explicitly, and lighten the
+   @tailwindcss/forms chevron. */
+@media (prefers-color-scheme: dark) {
+  select option,
+  select optgroup {
+    background-color: var(--color-locus-navy);
+    color: var(--color-locus-cream);
+  }
+
+  select:not([multiple], [size]) {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23f4cfbf' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  }
+}
+
 /* CSS-only dropdown menus (see shared/_menu_toggle). */
 .navbarMenuToggle + .navbarMenu {
   display: none;
