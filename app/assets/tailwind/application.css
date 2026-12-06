@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+/* Brand palette, taken from the Locus logo. */
+@theme {
+  --color-locus-navy: #1b1638;
+  --color-locus-rose: #c2477f;
+  --color-locus-pink: #e07aa6;
+  --color-locus-blush: #f7b8d2;
+  --color-locus-gold: #f4c96b;
+  --color-locus-cream: #fff6dc;
+  --color-locus-peach: #f4cfbf;
+}
+
+/* CSS-only dropdown menus (see shared/_menu_toggle). */
+.navbarMenuToggle + .navbarMenu {
+  display: none;
+}
+
+.navbarMenuToggle:checked + .navbarMenu {
+  display: block;
+}
+
+/* Marksmith editor: its class-based dark mode uses neutral greys. Re-point its
+   neutral palette at Locus colors while dark. (The layout sets .dark on <html>;
+   html.dark outranks Marksmith's own :root/:host variable definitions.) */
+html.dark {
+  --ms-color-neutral-200: var(--color-locus-cream);
+  --ms-color-neutral-300: var(--color-locus-cream);
+  --ms-color-neutral-500: color-mix(in oklab, var(--color-locus-peach) 55%, var(--color-locus-navy));
+  --ms-color-neutral-600: color-mix(in oklab, white 15%, var(--color-locus-navy));
+  --ms-color-neutral-700: color-mix(in oklab, white 10%, var(--color-locus-navy));
+  --ms-color-neutral-800: color-mix(in oklab, white 5%, var(--color-locus-navy));
+}

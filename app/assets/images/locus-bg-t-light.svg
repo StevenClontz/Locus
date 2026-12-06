@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 400 400"
+   width="400"
+   height="400"
+   version="1.1"
+   id="svg66"
+   sodipodi:docname="locus-bg-t-light.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs70" />
+  <sodipodi:namedview
+     id="namedview68"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="2.1830318"
+     inkscape:cx="144.29474"
+     inkscape:cy="200.40936"
+     inkscape:window-width="1920"
+     inkscape:window-height="1001"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg66" />
+  <path
+     d="m 23.441,257.83124 5.885581,-10.54519 5.885582,-10.13435 5.88558,-9.86044 5.885582,-9.44961 5.88558,-9.03874 5.885582,-8.76484 5.88558,-8.35399 5.885582,-8.08009 5.88558,-7.66923 5.885581,-7.25839 5.88558,-6.98448 5.88558,-6.57363 5.88559,-6.29973 5.88558,-5.88888 5.88558,-5.47803 5.88558,-5.20413 5.88559,-4.79327 5.88558,-4.38241 5.88558,-4.10853 5.88558,-3.83462 5.88558,-3.42376 5.88557,-3.01292 5.88558,-2.60206 5.88559,-2.32816 5.88558,-1.91732 5.88558,-1.6434 5.88558,-1.23255 5.88558,-0.95866 5.88558,-0.547796 5.88559,-0.136951 5.88558,0.136951 5.88558,0.547796 5.88558,0.95866 5.88558,1.23255 5.88558,1.6434 5.88559,1.91732 5.88558,2.32816 5.88558,2.60206 5.88558,3.01292 5.88558,3.42376 5.88558,3.83462 5.88557,4.10853 5.88559,4.38241 5.88558,4.79327 5.88558,5.20413 5.88558,5.47803 5.88558,5.88888 5.88558,6.29973 5.88559,6.57363 5.88558,6.98448 5.88558,7.25839 5.88558,7.66923 5.88558,8.08009 5.88558,8.35399 5.88559,8.76484 5.88558,9.03874 5.88558,9.44961 5.88558,9.86044 5.88558,10.13435 5.88558,10.54519"
+     fill="none"
+     stroke="#f4c96b"
+     stroke-width="3.80902"
+     stroke-linecap="round"
+     id="path14-2"
+     style="stroke-width:8;stroke-dasharray:none;stroke:#1b1638;stroke-opacity:1" />
+  <path
+     d="M 200,306.86048 C 173.16175,242.21977 118.22966,209.53422 52.86047,208.80381 83.387014,276.00093 138.3191,308.68649 200,306.86048 Z"
+     fill="#c2477f"
+     stroke="#1b1638"
+     stroke-width="3.80902"
+     stroke-linejoin="round"
+     id="path4"
+     style="stroke-width:4;stroke-dasharray:none"
+     sodipodi:nodetypes="ccc" />
+  <path
+     d="m 200,306.86048 c 61.68089,1.82601 116.61298,-30.85955 147.13953,-98.05667 C 281.77034,209.53422 226.83825,242.21977 200,306.86048 Z"
+     fill="#c2477f"
+     stroke="#1b1638"
+     stroke-width="3.80902"
+     stroke-linejoin="round"
+     id="path6"
+     style="stroke-width:4;stroke-dasharray:none"
+     sodipodi:nodetypes="ccc" />
+  <path
+     d="M 200,306.86048 C 208.86761,232.17673 180.30292,172.37494 123.48745,127.45512 116.5817,206.97781 145.14638,266.77959 200,306.86048 Z"
+     fill="#e07aa6"
+     stroke="#1b1638"
+     stroke-width="3.80902"
+     stroke-linejoin="round"
+     id="path8"
+     style="stroke-width:4;stroke-dasharray:none"
+     sodipodi:nodetypes="ccc" />
+  <path
+     d="M 200,306.86048 C 254.85361,266.77959 283.4183,206.97781 276.51255,127.45512 219.69708,172.37494 191.13239,232.17673 200,306.86048 Z"
+     fill="#e07aa6"
+     stroke="#1b1638"
+     stroke-width="3.80902"
+     stroke-linejoin="round"
+     id="path10"
+     style="stroke-width:4;stroke-dasharray:none"
+     sodipodi:nodetypes="ccc" />
+  <path
+     d="M 200,306.86048 Q 255.79531,206.3387 200,97.325981 144.20469,206.3387 200,306.86048 Z"
+     fill="#f7b8d2"
+     stroke="#1b1638"
+     stroke-width="3.80902"
+     stroke-linejoin="round"
+     id="path12"
+     style="fill:#f79dd2;fill-opacity:1;stroke-width:4;stroke-dasharray:none" />
+  <circle
+     cx="200"
+     cy="163.0623"
+     fill="#fff6dc"
+     stroke="#f4c96b"
+     stroke-width="4"
+     id="circle62"
+     r="11.999999"
+     style="fill:#c2477f;fill-opacity:1;stroke:none;stroke-opacity:1;stroke-width:1;stroke-dasharray:none" />
+</svg>

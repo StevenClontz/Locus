@@ -1,0 +1,32 @@
+<div class="my-5">
+  <%= form.label :title, class: CssClass::LABEL %>
+  <%= form.text_field :title, class: CssClass::TEXT_FIELD %>
+  <%= render "errors", object: page, attribute: :title %>
+</div>
+
+<div class="my-5">
+  <%= form.label :content, class: CssClass::LABEL do %>Content (supports Markdown)<% end %>
+  <%= form.marksmith :content, enable_file_uploads: false %>
+  <%= render "errors", object: page, attribute: :content %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :order, class: CssClass::LABEL do %>
+    Order
+    <span class="<%= CssClass::SUBLABEL %>">of appearance</span>
+  <% end %>
+  <%= form.number_field :order, class: CssClass::NUMBER_FIELD_INLINE %>
+  <%= render "errors", object: page, attribute: :order %>
+</div>
+
+<div class="my-5">
+  <%= form.label :visibility, class: CssClass::LABEL do %>
+    Visibility
+    <span class="<%= CssClass::SUBLABEL %>">public pages appear in the navbar; unlisted and private pages appear in menus for those who can see them</span>
+  <% end %>
+  <%= form.select :visibility,
+        Page.visibilities.keys.map { |key| [ key.humanize, key ] },
+        { selected: page.visibility || :public },
+        class: CssClass::SELECT_INLINE %>
+  <%= render "errors", object: page, attribute: :visibility %>
+</div>

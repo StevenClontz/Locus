@@ -1,0 +1,7 @@
+<% content_for :title, "Edit #{@collection.collection_name}" %>
+<% content_for :description, "Edit #{@collection.collection_name.downcase}" %>
+<% content_for :breadcrumb do %>
+  <%= render "breadcrumb", collection: @collection, action: "Edit" %>
+<% end %>
+
+<%= render "form", collection: @collection %>

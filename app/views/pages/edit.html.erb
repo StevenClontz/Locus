@@ -1,0 +1,9 @@
+<% content_for :title, "Edit Page" %>
+<% content_for :description do %>
+  Edit Page: <%= link_to @page.title, page_path(@page), class: "text-locus-rose dark:text-locus-blush hover:underline" %>
+<% end %>
+<% content_for :breadcrumb do %>
+  <%= render "breadcrumb", page: @page, action: "Edit" %>
+<% end %>
+
+<%= render "form", page: @page %>

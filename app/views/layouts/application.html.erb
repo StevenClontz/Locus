@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for?(:title) ? "#{content_for(:title)} | Locus" : "Locus" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Locus">
+    <meta name="mobile-web-app-capable" content="yes">
+    <script nonce="<%= content_security_policy_nonce %>">
+      // Mirror the system color scheme as a .dark class on <html>, for libraries
+      // (like Marksmith) that use class-based dark mode. Tailwind's own dark:
+      // variants follow prefers-color-scheme directly.
+      (() => {
+        const query = window.matchMedia("(prefers-color-scheme: dark)")
+        const apply = () => document.documentElement.classList.toggle("dark", query.matches)
+        apply()
+        query.addEventListener("change", apply)
+      })()
+    </script>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "marksmith" %>
+    <%= javascript_importmap_tags %>
+    <script nonce="<%= content_security_policy_nonce %>">
+      MathJax = {
+        startup: { elements: [".mathjax"] },
+        tex: {
+          inlineMath: [["$", "$"], ["\\(", "\\)"]],
+          displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        },
+      };
+    </script>
+    <script nonce="<%= content_security_policy_nonce %>" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  </head>
+
+  <body class="min-h-screen bg-white text-locus-navy dark:bg-locus-navy dark:text-locus-cream">
+    <header class="border-b border-locus-blush/60 dark:border-locus-rose/40">
+      <nav class="container mx-auto flex items-center gap-6 px-5 py-3">
+        <%= link_to root_path, class: "flex items-center gap-2 text-xl font-semibold" do %>
+          <%= render "shared/logo", class: "size-10" %>
+          <span>Locus</span>
+        <% end %>
+        <%= link_to collections_path, class: "flex items-center gap-2 text-sm font-medium hover:text-locus-rose dark:hover:text-locus-blush" do %>
+          <span class="size-5"><%= icon :collection %></span>
+          <span>Collections</span>
+        <% end %>
+      </nav>
+    </header>
+
+    <%= render "application/flash" %>
+
+    <% if content_for?(:content) %>
+      <%= yield :content %>
+    <% else %>
+      <main class="container mx-auto px-5 py-12">
+        <%= yield %>
+      </main>
+    <% end %>
+  </body>
+</html>

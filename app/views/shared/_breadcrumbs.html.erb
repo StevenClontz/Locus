@@ -1,0 +1,24 @@
+<ol class="flex items-center gap-1">
+  <% crumbs.each_with_index do |crumb, i| %>
+    <li>
+      <span class="flex gap-1 items-center justify-center">
+        <% if crumb[:link] %>
+          <%= link_to crumb[:link], class: "hover:underline gap-1 flex items-center justify-center" do %>
+            <% if crumb[:icon].present? %>
+              <span class="inline-block size-5"><%= icon crumb[:icon] %></span>
+            <% end %>
+            <% if crumb[:text] %><span><%= crumb[:text] %></span><% end %>
+          <% end %>
+        <% else %>
+          <% if crumb[:icon].present? %>
+            <span class="inline-block size-5"><%= icon crumb[:icon] %></span>
+          <% end %>
+          <% if crumb[:text] %><span class="cursor-default"><%= crumb[:text] %></span><% end %>
+        <% end %>
+      </span>
+    </li>
+    <% unless i + 1 == crumbs.length %>
+      <li><span class="block size-4"><%= icon :chevron %></span></li>
+    <% end %>
+  <% end %>
+</ol>

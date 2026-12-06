@@ -1,0 +1,7 @@
+<% content_for :title, "New #{@collection.subcollection_name}" %>
+<% content_for :description, "New #{@collection.subcollection_name}" %>
+<% content_for :breadcrumb do %>
+  <%= render "breadcrumb", collection: @collection, action: "New #{@collection.subcollection_name}" %>
+<% end %>
+
+<%= render "form", collection: @subcollection %>

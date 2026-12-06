@@ -1,0 +1,22 @@
+<% content_for :title, "Collections" %>
+<% content_for :description, "Browse every collection on Locus." %>
+<% if can? :create, Collection %>
+  <% @menus = [ [
+       "Admin",
+       :key,
+       { icon: :collection_outline, path: new_collection_path, text: "New Collection" }
+     ] ] %>
+<% end %>
+<% content_for :breadcrumb do %>
+  <%= breadcrumbs({ icon: :collection, text: "Collections" }) %>
+<% end %>
+
+<% if @collections.any? %>
+  <div class="my-4 grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+    <% @collections.each do |collection| %>
+      <%= render "card", collection: collection %>
+    <% end %>
+  </div>
+<% else %>
+  <p class="my-4 text-gray-600 dark:text-locus-peach">No collections yet.</p>
+<% end %>

@@ -1,0 +1,13 @@
+<%= form_with(model: page, url: (page.new_record? ? collection_pages_path(page.collection) : page_path(page))) do |form| %>
+  <%= render "fields_for", page: page, form: form %>
+  <div>
+    <span class="<%= CssClass::BUTTON_BAR %>">
+      <%= form.submit class: CssClass::SUBMIT %>
+      <% if page.new_record? %>
+        <%= link_to "Cancel", collection_path(page.collection), class: CssClass::CANCEL %>
+      <% else %>
+        <%= link_to "Cancel", page_path(page), class: CssClass::CANCEL %>
+      <% end %>
+    </span>
+  </div>
+<% end %>

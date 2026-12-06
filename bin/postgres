@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Ensure a local PostgreSQL server is installed, running, and usable by the
+# current OS user via the default Unix socket (peer auth, no password).
+#
+# Designed for the default GitHub Codespaces image (Ubuntu, passwordless sudo
+# as root only, hence `sudo runuser` rather than `sudo -u postgres`;
+# no systemd). Idempotent: safe to run on every `bin/setup` and `bin/dev`.
+set -euo pipefail
+
+DB_USER="${USER:-$(whoami)}"
+
+if ! command -v pg_lsclusters >/dev/null 2>&1; then
+  echo "== Installing PostgreSQL =="
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq postgresql >/dev/null
+fi
+
+if ! pg_lsclusters --no-header | grep -q online; then
+  echo "== Starting PostgreSQL =="
+  sudo service postgresql start >/dev/null
+fi
+
+if ! sudo runuser -u postgres -- psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='${DB_USER}'" | grep -q 1; then
+  echo "== Creating PostgreSQL role '${DB_USER}' =="
+  sudo runuser -u postgres -- createuser --superuser "${DB_USER}"
+fi

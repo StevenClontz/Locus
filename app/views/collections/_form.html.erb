@@ -1,0 +1,13 @@
+<%= form_with model: collection do |form| %>
+  <%= render "fields_for", collection: collection, form: form %>
+  <span class="<%= CssClass::BUTTON_BAR %>">
+    <%= form.submit "#{collection.new_record? ? "Create" : "Update"} #{collection.collection_name}", class: CssClass::SUBMIT %>
+    <% if collection.persisted? %>
+      <%= link_to "Cancel", collection, class: CssClass::CANCEL %>
+    <% elsif collection.parent.present? %>
+      <%= link_to "Cancel", collection.parent, class: CssClass::CANCEL %>
+    <% else %>
+      <%= link_to "Cancel", collections_path, class: CssClass::CANCEL %>
+    <% end %>
+  </span>
+<% end %>
