@@ -1,0 +1,33 @@
+<% content_for :title, "Your profile" %>
+
+<div class="mx-auto max-w-xl">
+  <h1 class="mb-2 text-2xl font-semibold">Your profile</h1>
+  <% unless resource.profile_complete? %>
+    <p class="mb-4 rounded-md border border-locus-gold bg-locus-cream px-4 py-3 text-sm text-locus-navy dark:border-locus-gold/60 dark:bg-locus-gold/10 dark:text-locus-cream">
+      Please complete your profile to continue.
+    </p>
+  <% end %>
+
+  <%= form_with model: resource, scope: resource_name, url: registration_path(resource_name), method: :put do |form| %>
+    <div class="mb-3">
+      <%= form.label :email, class: CssClass::LABEL_DISABLED %>
+      <%= form.email_field :email, disabled: true, class: CssClass::EMAIL_FIELD %>
+    </div>
+
+    <%= render "profile_fields", form: form, user: resource %>
+
+    <span class="<%= CssClass::BUTTON_BAR %>">
+      <%= form.submit "Save profile", class: CssClass::SUBMIT %>
+    </span>
+  <% end %>
+
+  <div class="mt-10 border-t border-gray-200 pt-6 dark:border-locus-rose/40">
+    <h2 class="mb-2 font-semibold">Delete account</h2>
+    <p class="mb-3 text-sm text-gray-600 dark:text-locus-peach">
+      This removes your account and any collection admin roles it holds.
+    </p>
+    <%= button_to "Delete my account", registration_path(resource_name), method: :delete,
+          form: { data: { turbo_confirm: "Delete your Locus account? This can't be undone." } },
+          class: "#{CssClass::CANCEL} rounded-md border border-red-200 dark:border-red-400/40" %>
+  </div>
+</div>

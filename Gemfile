@@ -72,3 +72,9 @@ gem "ancestry", "~> 5.1"
 gem "cancancan", "~> 3.7"
 gem "kramdown", "~> 2.6"
 gem "marksmith", "~> 1.0"
+
+gem "devise", "~> 5.0"
+gem "devise-passwordless", "~> 1.1"
+gem "postmark-rails", "~> 0.22.1"
+
+gem "letter_opener_web", "~> 3.0", group: :development

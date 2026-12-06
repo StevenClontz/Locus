@@ -20,7 +20,7 @@
     <%= form.label :parent_id, "Subcollection of", class: CssClass::LABEL %>
     <%= form.select :parent_id,
           Collection.sort_by_ancestry(Collection.all.to_a)
-            .reject { |c| collection.subtree.include?(c) }
+            .reject { |c| collection.subtree.include?(c) || cannot?(:manage, c) }
             .map { |c| [ c.short_title_path, c.id ] },
           { selected: collection.parent_id },
           { class: CssClass::SELECT_INLINE } %>
@@ -70,6 +70,18 @@
           ActiveSupport::TimeZone.all.map { |tz| [ "#{tz.name} (UTC #{tz.formatted_offset})", tz.name ] },
         {}, class: CssClass::SELECT_INLINE %>
   <%= render "errors", object: collection, attribute: :time_zone %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :admin_emails, class: CssClass::LABEL do %>
+    Admin emails
+    <span class="<%= CssClass::SUBLABEL %>">comma-separated; these people can manage this <%= collection.collection_name.downcase %>, its subcollections and pages</span>
+  <% end %>
+  <%= form.text_field :admin_emails, value: collection.admin_emails, class: CssClass::TEXT_FIELD, placeholder: "organizer@example.edu" %>
+  <% if (inherited = collection.inherited_admin_emails).any? %>
+    <p class="mt-1 <%= CssClass::SUBLABEL %>">Also managed by admins of parent collections: <%= inherited.to_sentence %></p>
+  <% end %>
+  <%= render "errors", object: collection, attribute: :admin_emails %>
 </div>
 
 <%= render "image_fields", form: form, collection: collection, kind: :icon,

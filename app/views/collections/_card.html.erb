@@ -1,5 +1,6 @@
 <%= render "shared/card",
       title: collection.title,
       description: collection.description,
+      title_icon: (:key if user_signed_in? && collection.has_admin?(current_user)),
       link_text: "View #{collection.collection_name}",
       link_url: collection_path(collection) %>

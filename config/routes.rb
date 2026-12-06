@@ -11,6 +11,15 @@ Rails.application.routes.draw do
 
   root "landing#index"
 
+  devise_for :users, controllers: {
+    sessions: "users/sessions",
+    registrations: "users/registrations",
+    magic_links: "users/magic_links"
+  }
+
+  # Sent emails (sign-in links), viewable in the browser during development.
+  mount LetterOpenerWeb::Engine, at: "/letter_opener" if Rails.env.development?
+
   resources :collections do
     resources :pages, shallow: true, except: :index
   end

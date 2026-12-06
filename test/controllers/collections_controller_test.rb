@@ -2,6 +2,7 @@ require "test_helper"
 
 class CollectionsControllerTest < ActionDispatch::IntegrationTest
   setup do
+    sign_in users(:site_admin)
     @collection = collections(:research_papers)
   end
 
@@ -32,7 +33,7 @@ class CollectionsControllerTest < ActionDispatch::IntegrationTest
       assert_select ".navbarMenu a", text: /Organizer Drafts/
       assert_select ".navbarMenu a[href=?]", collection_path(collections(:mathematics)), text: /Math/
       assert_select ".navbarMenu a[href=?]", edit_collection_path(@collection), text: /Edit/
-      assert_equal %w[Unlisted Private Areas Admin], css_select("label .select-none > span").map(&:text)
+      assert_equal %w[Unlisted Private Areas Admin], css_select("#collection-navbar label .select-none > span").map(&:text)
     end
   end
 

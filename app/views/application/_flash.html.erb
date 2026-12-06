@@ -1,4 +1,4 @@
-<% { notice: "border-locus-blush bg-locus-cream text-locus-navy", alert: "border-red-300 bg-red-50 text-red-800" }.each do |type, classes| %>
+<% { notice: "border-locus-blush bg-locus-cream text-locus-navy dark:border-locus-rose/40 dark:bg-white/5 dark:text-locus-cream", alert: "border-red-300 bg-red-50 text-red-800 dark:border-red-400/50 dark:bg-red-950/40 dark:text-red-200" }.each do |type, classes| %>
   <% if flash[type].present? %>
     <div role="<%= type == :alert ? "alert" : "status" %>" class="container mx-auto mt-4 px-5">
       <p class="rounded-md border px-4 py-3 text-sm <%= classes %>"><%= flash[type] %></p>

@@ -1,11 +1,12 @@
 <%# locals: (collection:, menus: []) %>
 <%# Collection navbar: public pages as links on the left; dropdowns on the right
-    for the unlisted and private pages the visitor can read, followed by the
+    for the unlisted and private pages the visitor can edit (anyone with the link
+    can read an unlisted page, but it isn't listed for them), followed by the
     view's own menus (e.g. subcollections and admin actions). %>
 <% page_link = ->(p) { { icon: :page, text: p.title, path: page_path(p) } } %>
 <% public_pages = collection ? collection.public_pages.select { |p| can?(:read, p) } : [] %>
-<% unlisted_links = collection ? collection.unlisted_pages.select { |p| can?(:read, p) }.map(&page_link) : [] %>
-<% private_links = collection ? collection.private_pages.select { |p| can?(:read, p) }.map(&page_link) : [] %>
+<% unlisted_links = collection ? collection.unlisted_pages.select { |p| can?(:update, p) }.map(&page_link) : [] %>
+<% private_links = collection ? collection.private_pages.select { |p| can?(:update, p) }.map(&page_link) : [] %>
 <% menus = menus.select { |_text, _icon, *links| links.any? { |l| !l[:hidden] } } %>
 <% if public_pages.any? || unlisted_links.any? || private_links.any? || menus.any? %>
   <nav id="collection-navbar" aria-label="<%= collection ? "#{collection.short_title} navigation" : "Collections navigation" %>"

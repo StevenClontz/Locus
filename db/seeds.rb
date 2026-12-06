@@ -39,3 +39,14 @@ end
     p.order = i + 1
   end
 end
+
+# Accounts to sign in as (sign-in links show up at /letter_opener).
+User.find_or_create_by!(email: "admin@example.com") do |u|
+  u.assign_attributes(site_admin: true, first_name: "Ada", last_name: "Admin",
+    affiliation: "Locus", position: "Site administrator", position_type: :staff)
+end
+organizer = User.find_or_create_by!(email: "organizer@example.com") do |u|
+  u.assign_attributes(first_name: "Olive", last_name: "Organizer",
+    affiliation: "Example University", position: "Professor of Mathematics", position_type: :faculty)
+end
+conference.admins.find_or_create_by!(user: organizer)

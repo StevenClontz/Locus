@@ -1,0 +1,38 @@
+<%# locals: (form:, user:) %>
+<div class="grid gap-x-4 sm:grid-cols-2">
+  <div class="mb-3">
+    <%= form.label :first_name, class: CssClass::LABEL %>
+    <%= form.text_field :first_name, autocomplete: "given-name", class: CssClass::TEXT_FIELD %>
+    <%= render "errors", object: user, attribute: :first_name %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :last_name, class: CssClass::LABEL %>
+    <%= form.text_field :last_name, autocomplete: "family-name", class: CssClass::TEXT_FIELD %>
+    <%= render "errors", object: user, attribute: :last_name %>
+  </div>
+</div>
+
+<div class="mb-3">
+  <%= form.label :affiliation, class: CssClass::LABEL do %>
+    Affiliation
+    <span class="<%= CssClass::SUBLABEL %>">e.g. your university, school or company</span>
+  <% end %>
+  <%= form.text_field :affiliation, autocomplete: "organization", class: CssClass::TEXT_FIELD %>
+  <%= render "errors", object: user, attribute: :affiliation %>
+</div>
+
+<div class="mb-3">
+  <%= form.label :position, class: CssClass::LABEL do %>
+    Position
+    <span class="<%= CssClass::SUBLABEL %>">e.g. Associate Professor of Mathematics</span>
+  <% end %>
+  <%= form.text_field :position, autocomplete: "organization-title", class: CssClass::TEXT_FIELD %>
+  <%= render "errors", object: user, attribute: :position %>
+</div>
+
+<div class="mb-5">
+  <%= form.label :position_type, "Position type", class: CssClass::LABEL %>
+  <%= form.select :position_type, User.position_type_options,
+        { include_blank: "Choose one" }, class: CssClass::SELECT_INLINE %>
+  <%= render "errors", object: user, attribute: :position_type %>
+</div>
